@@ -1,6 +1,8 @@
 from flask import Flask
 from config import Config
-from extensions import db
+from extensions import db, admin
+from admin import register_admin
+from web.routes import bp
 
 
 def create_app() -> Flask:
@@ -8,10 +10,6 @@ def create_app() -> Flask:
     app.config.from_object(Config)
     db.init_app(app)
     admin.init_app(app)
-
-    from admin import register_admin
-    from web.routes import bp
-
     register_admin()
     app.register_blueprint(bp)
     return app
