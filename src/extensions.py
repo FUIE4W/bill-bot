@@ -1,12 +1,14 @@
 from flask_sqlalchemy import SQLAlchemy
 from flask_admin import Admin
 from flask_admin.theme import Bootstrap4Theme
+from flask_babel import Babel
 from flask_login import LoginManager
 from huey import RedisHuey
 
 from config import Config
 
 db = SQLAlchemy()
+babel = Babel()
 admin = Admin(
     name="",
     theme=Bootstrap4Theme(base_template="admin/admin_base.html"),

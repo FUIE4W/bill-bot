@@ -47,3 +47,6 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
     REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
+    # Локаль Babel (форматы дат, gettext); только русская
+    BABEL_DEFAULT_LOCALE = "ru_RU"
+    BABEL_DEFAULT_TIMEZONE = os.getenv("TIME_ZONE", "Asia/Bishkek")

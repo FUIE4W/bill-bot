@@ -1,10 +1,22 @@
+from datetime import datetime
+
 from flask import redirect, request, url_for
 from flask_admin import AdminIndexView
 from flask_admin.contrib.sqla import ModelView
-from flask_login import current_user
 from flask_admin.menu import MenuLink
+from flask_admin.model import typefmt
+from flask_babel import format_datetime
+from flask_login import current_user
 
 from extensions import admin, db
+
+
+def _admin_datetime_formatter(view, value, name):
+    if value is None:
+        return ""
+    if isinstance(value, datetime):
+        return format_datetime(value, format="medium")
+    return str(value)
 
 
 class SecureAdminIndexView(AdminIndexView):
@@ -16,6 +28,19 @@ class SecureAdminIndexView(AdminIndexView):
 
 
 class SecureModelView(ModelView):
+    column_type_formatters = {
+        **typefmt.BASE_FORMATTERS,
+        datetime: _admin_datetime_formatter,
+    }
+    column_type_formatters_detail = {
+        **typefmt.DETAIL_FORMATTERS,
+        datetime: _admin_datetime_formatter,
+    }
+    column_type_formatters_export = {
+        **typefmt.EXPORT_FORMATTERS,
+        datetime: _admin_datetime_formatter,
+    }
+
     def is_accessible(self) -> bool:
         return current_user.is_authenticated
 

@@ -15,7 +15,7 @@ from jinja2 import ChoiceLoader, FileSystemLoader
 import models  # noqa: F401 — регистрация моделей в metadata SQLAlchemy
 from auth.views import bp as auth_bp
 from config import Config
-from extensions import admin, db, login_manager
+from extensions import admin, babel, db, login_manager
 from admin import SecureAdminIndexView, register_admin
 
 
@@ -27,6 +27,7 @@ def create_app() -> Flask:
     )
 
     app.config.from_object(Config)
+    babel.init_app(app)
     db.init_app(app)
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
