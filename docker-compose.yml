@@ -5,10 +5,11 @@ services:
     environment:
       PYTHONPATH: /app/src
       WEB_CONCURRENCY: "2"
+      PORT: "5001"
       DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/app_db
       REDIS_HOST: redis
     ports:
-      - "5000:5000"
+      - "5001:5001"
     depends_on: [db, redis]
 
   worker:

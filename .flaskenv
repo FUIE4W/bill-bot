@@ -1,1 +1,3 @@
 FLASK_APP=src.wsgi:app
+FLASK_RUN_PORT=5001
+

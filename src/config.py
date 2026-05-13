@@ -13,18 +13,24 @@ _dev_debug_default = _env_bool("FLASK_DEBUG", True)
 
 class RunEnv:
     DEV_HOST = os.environ.get("FLASK_RUN_HOST") or os.environ.get("HOST", "0.0.0.0")
-    DEV_PORT = int(os.environ.get("FLASK_RUN_PORT") or os.environ.get("PORT", "5000"))
+    DEV_PORT = int(os.environ.get("FLASK_RUN_PORT") or os.environ.get("PORT", "5001"))
     DEV_DEBUG = _dev_debug_default
     DEV_USE_RELOADER = _env_bool("FLASK_USE_RELOADER", _dev_debug_default)
 
     GUNICORN_HOST = os.environ.get("HOST", "0.0.0.0")
-    GUNICORN_PORT = os.environ.get("PORT", "5000")
+    GUNICORN_PORT = os.environ.get("PORT", "5001")
     GUNICORN_WORKERS = os.environ.get("WEB_CONCURRENCY", "4")
     GUNICORN_LOG_LEVEL = os.environ.get("GUNICORN_LOG_LEVEL", "info")
 
 
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
+    ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
+    # Пароль по умолчанию «admin»; в продакшене задайте ADMIN_PASSWORD_HASH
+    ADMIN_PASSWORD_HASH = os.getenv(
+        "ADMIN_PASSWORD_HASH",
+        "scrypt:32768:8:1$nMqdf7i1iGB7qgLL$a9c3fa1f3321151de799f200ba5ece4e238146cebad667177cc5d782c0d9cdc3c6b94c30a7a717af85004841f27473ff8bbceddffca649e1460ddbfe03e2da83",
+    )
     SQLALCHEMY_DATABASE_URI = os.getenv(
         "DATABASE_URL",
         "postgresql+psycopg://postgres:postgres@localhost:5432/app_db",

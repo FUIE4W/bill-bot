@@ -120,6 +120,22 @@ sqlalchemy-with-utils = ["Flask-Admin[sqlalchemy]", "arrow (>=0.14.0)", "colour 
 translation = ["flask-babel (>=3.0.1)"]
 
 [[package]]
+name = "flask-login"
+version = "0.6.3"
+description = "User authentication and session management for Flask."
+optional = false
+python-versions = ">=3.7"
+groups = ["main"]
+files = [
+    {file = "Flask-Login-0.6.3.tar.gz", hash = "sha256:5e23d14a607ef12806c699590b89d0f0e0d67baeec599d75947bf9c147330333"},
+    {file = "Flask_Login-0.6.3-py3-none-any.whl", hash = "sha256:849b25b82a436bf830a054e74214074af59097171562ab10bfa999e6b78aae5d"},
+]
+
+[package.dependencies]
+Flask = ">=1.0.4"
+Werkzeug = ">=1.0.1"
+
+[[package]]
 name = "flask-sqlalchemy"
 version = "3.1.1"
 description = "Add SQLAlchemy support to your Flask application."
@@ -699,4 +715,4 @@ email = ["email-validator (>=2.0)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.14"
-content-hash = "844ff049ae5eabd648d0fd1664638dd7dd2ce8e2a8046cf13f363958a44a3d88"
+content-hash = "9d8bdae06940e28287b5740ed7d2f1b28c8e45c072581bff2a66718408c915a4"
