@@ -9,6 +9,7 @@ from flask_babel import format_datetime
 from flask_login import current_user
 
 from extensions import admin, db
+from models import Keyword
 
 
 def _admin_datetime_formatter(view, value, name):
@@ -74,8 +75,6 @@ def register_admin() -> None:
         register_admin._logout_added = True
 
     if not getattr(register_admin, "_keyword_view_added", False):
-        from models.keyword import Keyword
-
         admin.add_view(
             KeywordAdminView(
                 Keyword,
