@@ -1,9 +1,10 @@
-import os
 from flask_sqlalchemy import SQLAlchemy
 from flask_admin import Admin
 from flask_admin.theme import Bootstrap4Theme
 from flask_login import LoginManager
 from huey import RedisHuey
+
+from config import Config
 
 db = SQLAlchemy()
 admin = Admin(
@@ -24,6 +25,6 @@ def load_user(user_id: str):
 
 huey = RedisHuey(
     "app",
-    host=os.getenv("REDIS_HOST", "localhost"),
-    port=int(os.getenv("REDIS_PORT", "6379")),
+    host=Config.REDIS_HOST,
+    port=Config.REDIS_PORT,
 )

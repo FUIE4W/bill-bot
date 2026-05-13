@@ -2,6 +2,9 @@ from flask import redirect, request, url_for
 from flask_admin import AdminIndexView
 from flask_admin.contrib.sqla import ModelView
 from flask_login import current_user
+from flask_admin.menu import MenuLink
+
+from extensions import admin, db
 
 
 class SecureAdminIndexView(AdminIndexView):
@@ -34,11 +37,6 @@ class KeywordAdminView(SecureModelView):
 
 
 def register_admin() -> None:
-    """Регистрируйте модели: from extensions import admin, db — затем admin.add_view(SecureModelView(MyModel, db.session))."""
-    from flask_admin.menu import MenuLink
-
-    from extensions import admin, db
-
     if not getattr(register_admin, "_logout_added", False):
         admin.add_link(
             MenuLink(
