@@ -1,9 +1,10 @@
 services:
   web:
     build: .
-    command: poetry run python src/run.py
+    command: poetry run web
     environment:
       PYTHONPATH: /app/src
+      WEB_CONCURRENCY: "2"
       DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/app_db
       REDIS_HOST: redis
     ports:

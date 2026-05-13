@@ -4,7 +4,7 @@ from flask_admin import Admin
 from huey import RedisHuey
 
 db = SQLAlchemy()
-admin = Admin(name="Admin", template_mode="bootstrap4")
+admin = Admin(name="Admin")
 huey = RedisHuey(
     "app",
     host=os.getenv("REDIS_HOST", "localhost"),

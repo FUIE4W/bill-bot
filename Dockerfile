@@ -5,4 +5,4 @@ RUN pip install poetry && poetry config virtualenvs.create false
 RUN poetry install --no-interaction --no-ansi
 COPY . .
 ENV PYTHONPATH=/app/src
-CMD ["poetry", "run", "python", "src/run.py"]
+CMD ["poetry", "run", "web"]
