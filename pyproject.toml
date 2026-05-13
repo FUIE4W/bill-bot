@@ -23,6 +23,7 @@ python-dotenv = "^1.0.0"
 [tool.poetry.scripts]
 web-dev = "src.run:main"
 web = "src.run:run_prod"
+migrate = "alembic.config:main"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]

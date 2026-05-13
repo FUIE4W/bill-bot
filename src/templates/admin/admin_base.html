@@ -1,0 +1,6 @@
+{% extends 'bootstrap4/admin/base.html' %}
+
+{# Без текста «Admin» в навбаре и без суффикса в заголовке вкладки #}
+{% block brand %}{% endblock %}
+
+{% block title %}{% if admin_view.category %}{{ admin_view.category }} - {% endif %}{{ admin_view.name }}{% endblock %}

@@ -20,11 +20,24 @@ class SecureModelView(ModelView):
         return redirect(url_for("auth.login", next=request.url))
 
 
+class KeywordAdminView(SecureModelView):
+    column_list = ("id", "name", "created_at", "updated_at")
+    column_searchable_list = ("name",)
+    column_default_sort = ("name", False)
+    form_columns = ("name",)
+    column_labels = {
+        "id": "ID",
+        "name": "Ключевое слово",
+        "created_at": "Создано",
+        "updated_at": "Обновлено",
+    }
+
+
 def register_admin() -> None:
     """Регистрируйте модели: from extensions import admin, db — затем admin.add_view(SecureModelView(MyModel, db.session))."""
     from flask_admin.menu import MenuLink
 
-    from extensions import admin
+    from extensions import admin, db
 
     if not getattr(register_admin, "_logout_added", False):
         admin.add_link(
@@ -36,3 +49,16 @@ def register_admin() -> None:
             )
         )
         register_admin._logout_added = True
+
+    if not getattr(register_admin, "_keyword_view_added", False):
+        from models.keyword import Keyword
+
+        admin.add_view(
+            KeywordAdminView(
+                Keyword,
+                db.session,
+                name="Ключевые слова",
+                endpoint="keywords",
+            )
+        )
+        register_admin._keyword_view_added = True

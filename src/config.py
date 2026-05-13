@@ -1,4 +1,13 @@
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+from sqlalchemy.engine.url import URL
+
+_ROOT = Path(__file__).resolve().parent.parent
+# Сначала .env (секреты и DATABASE_URL), затем .flaskenv — не перезаписывает уже заданные ключи.
+load_dotenv(_ROOT / ".env", override=False)
+load_dotenv(_ROOT / ".flaskenv", override=False)
 
 
 def _env_bool(name: str, default: bool) -> bool:

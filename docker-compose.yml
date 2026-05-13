@@ -1,7 +1,7 @@
 services:
   web:
     build: .
-    command: poetry run web
+    command: ["sh", "-c", "poetry run alembic upgrade head && poetry run web"]
     environment:
       PYTHONPATH: /app/src
       WEB_CONCURRENCY: "2"
@@ -14,7 +14,8 @@ services:
 
   worker:
     build: .
-    command: poetry run huey_consumer.py app.extensions.huey -w 2
+    command:
+      ["sh", "-c", "poetry run alembic upgrade head && poetry run huey_consumer.py app.extensions.huey -w 2"]
     environment:
       PYTHONPATH: /app/src
       DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/app_db

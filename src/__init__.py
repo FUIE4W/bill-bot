@@ -9,6 +9,10 @@ for _p in (_project_root, _pkg_dir):
         sys.path.insert(0, _s)
 
 from flask import Flask
+import flask_admin
+from jinja2 import ChoiceLoader, FileSystemLoader
+
+import models  # noqa: F401 — регистрация моделей в metadata SQLAlchemy
 from auth.views import bp as auth_bp
 from config import Config
 from extensions import admin, db, login_manager
@@ -18,6 +22,11 @@ from web.routes import bp
 
 def create_app() -> Flask:
     app = Flask(__name__)
+    _fa_templates = Path(flask_admin.__file__).resolve().parent / "templates"
+    app.jinja_env.loader = ChoiceLoader(
+        [app.jinja_env.loader, FileSystemLoader(str(_fa_templates))]
+    )
+
     app.config.from_object(Config)
     db.init_app(app)
     login_manager.init_app(app)

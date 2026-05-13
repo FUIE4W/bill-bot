@@ -5,4 +5,4 @@ RUN pip install poetry && poetry config virtualenvs.create false
 RUN poetry install --no-interaction --no-ansi
 COPY . .
 ENV PYTHONPATH=/app/src
-CMD ["poetry", "run", "web"]
+CMD ["sh", "-c", "poetry run alembic upgrade head && poetry run web"]
