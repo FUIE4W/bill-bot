@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    command: poetry run python src/run.py
+    environment:
+      PYTHONPATH: /app/src
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/app_db
+      REDIS_HOST: redis
+    ports:
+      - "5000:5000"
+    depends_on: [db, redis]
+
+  worker:
+    build: .
+    command: poetry run huey_consumer.py app.extensions.huey -w 2
+    environment:
+      PYTHONPATH: /app/src
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/app_db
+      REDIS_HOST: redis
+    depends_on: [db, redis]
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+  redis:
+    image: redis:8-alpine
