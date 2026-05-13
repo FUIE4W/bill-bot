@@ -8,7 +8,7 @@ for _p in (_project_root, _pkg_dir):
     if _s not in sys.path:
         sys.path.insert(0, _s)
 
-from flask import Flask
+from flask import Flask, redirect, url_for
 import flask_admin
 from jinja2 import ChoiceLoader, FileSystemLoader
 
@@ -17,7 +17,6 @@ from auth.views import bp as auth_bp
 from config import Config
 from extensions import admin, db, login_manager
 from admin import SecureAdminIndexView, register_admin
-from web.routes import bp
 
 
 def create_app() -> Flask:
@@ -34,5 +33,9 @@ def create_app() -> Flask:
     admin.init_app(app, index_view=SecureAdminIndexView(name="Главная"))
     register_admin()
     app.register_blueprint(auth_bp)
-    app.register_blueprint(bp)
+
+    @app.get("/")
+    def _root():
+        return redirect(url_for("admin.index"))
+
     return app

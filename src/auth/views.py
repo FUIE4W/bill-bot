@@ -36,4 +36,4 @@ def login():
 @bp.route("/logout", methods=["POST", "GET"])
 def logout():
     logout_user()
-    return redirect(url_for("web.index"))
+    return redirect(url_for("auth.login"))
