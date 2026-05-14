@@ -1,5 +1,9 @@
+from urllib.parse import urldefrag
+
 from huey import crontab
 from extensions import huey
+from services.utils import parse_date
+from dao import DraftLawsDAO
 from src.services.browser import run_browser
 from src.services.detail_scraper import DetailScraper
 from src.services.filters import KeywordFilter
@@ -25,4 +29,24 @@ def task_scrape():
 def task_detail_paper(url: str) -> None:
     result = DetailScraper().parse(url)
     print(result)
+
+    site_id, _ = urldefrag(url.strip())
+    if not site_id:
+        return
+
+    published_at = parse_date(result.get("published_at") or "")
+    discussion_end = parse_date(result.get("discussion_end") or "")
+
+    from src import create_app
+
+    app = create_app()
+    with app.app_context():
+        DraftLawsDAO.upsert_by_site_id(
+            site_id=site_id,
+            title=result.get("title") or "",
+            published_at=published_at,
+            discussion_end=discussion_end,
+            project_type=result.get("project_type") or None,
+            developer=result.get("developer") or None,
+        )
 
