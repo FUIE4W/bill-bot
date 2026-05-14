@@ -31,4 +31,5 @@ huey = RedisHuey(
     port=Config.REDIS_PORT,
 )
 
-from src.tasks.tasks import task_scrape, task_detail_paper
+# Воркер Huey должен указывать на extensions_huey.huey (или `poetry run huey-worker`),
+# иначе tasks.tasks не импортируется и @huey.task не регистрируются.

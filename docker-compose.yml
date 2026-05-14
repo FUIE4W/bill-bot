@@ -15,7 +15,7 @@ services:
   worker:
     build: .
     command:
-      ["sh", "-c", "poetry run alembic upgrade head && poetry run huey_consumer app.extensions.huey -w 2"]
+      ["sh", "-c", "poetry run alembic upgrade head && poetry run huey-worker"]
     environment:
       PYTHONPATH: /app/src
       DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/app_db

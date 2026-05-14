@@ -16,7 +16,7 @@ sqlalchemy = "^2.0.41"
 alembic = "^1.16.1"
 psycopg = { extras = ["binary"], version = "^3.2.9" }
 redis = "^7.4.0"
-huey = "^3.0.0"
+huey = "^3.0.1"
 gunicorn = "^26.0.0"
 python-dotenv = "^1.0.0"
 flask-babel = "^4.0.0"
@@ -26,6 +26,7 @@ playwright = "^1.59.0"
 web-dev = "src.run:main"
 web = "src.run:run_prod"
 migrate = "alembic.config:main"
+huey-worker = "src.huey_worker_cli:main"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
