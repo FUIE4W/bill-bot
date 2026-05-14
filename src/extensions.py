@@ -26,7 +26,9 @@ def load_user(user_id: str):
 
 
 huey = RedisHuey(
-    "app",
+    name="app",
     host=Config.REDIS_HOST,
     port=Config.REDIS_PORT,
 )
+
+from src.tasks.tasks import task_scrape, task_detail_paper

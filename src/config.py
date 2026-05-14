@@ -32,6 +32,7 @@ class RunEnv:
     GUNICORN_LOG_LEVEL = os.environ.get("GUNICORN_LOG_LEVEL", "info")
 
 
+
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
     ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
@@ -50,3 +51,12 @@ class Config:
     # Локаль Babel (форматы дат, gettext); только русская
     BABEL_DEFAULT_LOCALE = "ru_RU"
     BABEL_DEFAULT_TIMEZONE = os.getenv("TIME_ZONE", "Asia/Bishkek")
+    PROEKTY_PODZAKONNYCH_AKTOV = "https://koomtalkuu.gov.kg/ru/npa/proekty-podzakonnykh-aktov"
+    LOG_FILE = "parser.log"
+    PAGE_TIMEOUT = 30_000
+    NETWORK_IDLE_TIMEOUT = 10_000
+    MAX_PAGES = 100
+
+
+
+
