@@ -9,7 +9,7 @@ from flask_babel import format_datetime
 from flask_login import current_user
 
 from extensions import admin, db
-from models import Keyword
+from models import DraftLawsModel, Keyword
 
 
 def _admin_datetime_formatter(view, value, name):
@@ -62,6 +62,43 @@ class KeywordAdminView(SecureModelView):
     }
 
 
+class DraftLawsAdminView(SecureModelView):
+    can_create = False
+    can_edit = False
+    can_delete = False
+    can_view_details = False
+
+    column_list = (
+        "id",
+        "title",
+        "published_at",
+        "discussion_end",
+        "project_type",
+        "developer",
+        "site_id",
+        "created_at",
+    )
+    column_searchable_list = ("title", "site_id", "developer", "project_type")
+    column_filters = (
+        "published_at",
+        "discussion_end",
+        "project_type",
+        "developer",
+        "site_id",
+    )
+    column_default_sort = ("published_at", True)
+    column_labels = {
+        "id": "ID",
+        "title": "Название",
+        "published_at": "Публикация",
+        "discussion_end": "Окончание обсуждения",
+        "project_type": "Вид проекта",
+        "developer": "Разработчик",
+        "site_id": "ID на сайте",
+        "created_at": "Создано",
+    }
+
+
 def register_admin() -> None:
     if not getattr(register_admin, "_logout_added", False):
         admin.add_link(
@@ -84,3 +121,14 @@ def register_admin() -> None:
             )
         )
         register_admin._keyword_view_added = True
+
+    if not getattr(register_admin, "_draft_laws_view_added", False):
+        admin.add_view(
+            DraftLawsAdminView(
+                DraftLawsModel,
+                db.session,
+                name="Проекты НПА",
+                endpoint="draft_laws",
+            )
+        )
+        register_admin._draft_laws_view_added = True
