@@ -1,4 +1,5 @@
 from urllib.parse import urldefrag
+from src import create_app
 
 from huey import crontab
 from extensions import huey
@@ -8,7 +9,10 @@ from src.services.browser import run_browser
 from src.services.detail_scraper import DetailScraper
 from src.services.filters import KeywordFilter
 
-@huey.periodic_task(crontab(minute='*'))
+app = create_app()
+
+
+@huey.periodic_task(crontab(minute='0', hour='*/2'))
 def task_scrape():
     raw, page, browser, pw = run_browser()
     browser.close()
@@ -16,8 +20,8 @@ def task_scrape():
 
     if not raw:
         return
-
-    filtered = KeywordFilter(raw).filter()
+    with app.app_context():
+        filtered = KeywordFilter(raw).filter()
 
     if not filtered:
         return
@@ -28,8 +32,6 @@ def task_scrape():
 @huey.task()
 def task_detail_paper(url: str) -> None:
     result = DetailScraper().parse(url)
-    print(result)
-
     site_id, _ = urldefrag(url.strip())
     if not site_id:
         return
@@ -37,9 +39,6 @@ def task_detail_paper(url: str) -> None:
     published_at = parse_date(result.get("published_at") or "")
     discussion_end = parse_date(result.get("discussion_end") or "")
 
-    from src import create_app
-
-    app = create_app()
     with app.app_context():
         DraftLawsDAO.upsert_by_site_id(
             site_id=site_id,
