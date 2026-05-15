@@ -7,6 +7,7 @@ from flask_admin.menu import MenuLink
 from flask_admin.model import typefmt
 from flask_babel import format_datetime
 from flask_login import current_user
+from markupsafe import Markup
 
 from extensions import admin, db
 from models import DraftLawsModel, Keyword
@@ -78,6 +79,10 @@ class DraftLawsAdminView(SecureModelView):
         "site_id",
         "created_at",
     )
+    column_formatters = {
+        "site_id": lambda v, c, m, p: Markup(
+            f'<a href="{m.site_id}" target="_blank">{m.site_id}</a>') if m.site_id else ""
+    }
     column_searchable_list = ("title", "site_id", "developer", "project_type")
     column_filters = (
         "published_at",
