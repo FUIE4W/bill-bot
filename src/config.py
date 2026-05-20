@@ -57,6 +57,8 @@ class Config:
     NETWORK_IDLE_TIMEOUT = 10_000
     MAX_PAGES = 100
 
+    TELEGRAM_SEND_BOT_TOKEN = os.getenv("TELEGRAM_SEND_BOT_TOKEN", "")
+
 
 
 

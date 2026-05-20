@@ -104,7 +104,7 @@ class DraftLawsDAO:
                 developer=developer,
                 site_id=site_id,
                 commit=commit,
-            )
+            ), True
         return DraftLawsDAO.update(
             existing,
             title=title,
@@ -113,4 +113,4 @@ class DraftLawsDAO:
             project_type=project_type,
             developer=developer,
             commit=commit,
-        )
+        ), False

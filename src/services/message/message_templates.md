@@ -1,0 +1,6 @@
+- *Название:* {title}
+- *Вид проекта:* {project_type}
+- *Разработчик:* {developer}
+- *Дата публикации:* {published_at}
+- *Обсуждение до:* {discussion_end}
+- *Ссылка:* {site_id}
