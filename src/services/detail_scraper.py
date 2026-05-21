@@ -1,5 +1,6 @@
-from services.utils import clean
 from playwright.sync_api import sync_playwright
+
+from services.utils import clean
 
 
 class DetailScraper:
@@ -15,9 +16,17 @@ class DetailScraper:
     def _get_step_date(self, page, label: str) -> str:
         items = page.locator(".step-status__list li").all()
         for item in items:
-            lbl = clean(item.locator("label").inner_text()) if item.locator("label").count() else ""
+            lbl = (
+                clean(item.locator("label").inner_text())
+                if item.locator("label").count()
+                else ""
+            )
             if label.lower() in lbl.lower():
-                date = item.locator(".step-date").inner_text() if item.locator(".step-date").count() else ""
+                date = (
+                    item.locator(".step-date").inner_text()
+                    if item.locator(".step-date").count()
+                    else ""
+                )
                 return clean(date)
         return ""
 

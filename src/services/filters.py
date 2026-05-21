@@ -5,7 +5,7 @@ from dao.keyword import KeywordDAO
 class KeywordFilter:
     def __init__(self, records: list[dict]):
         self.records = records
-        self.results = []
+        self.results: list[dict] = []
         self.keywords = KeywordDAO.get_all_names()
 
     def match(self, item: dict) -> bool:

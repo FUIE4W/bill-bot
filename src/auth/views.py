@@ -8,7 +8,11 @@ bp = Blueprint("auth", __name__)
 
 
 def _safe_next_url() -> str | None:
-    nxt = request.args.get("next") if request.method == "GET" else request.form.get("next")
+    nxt = (
+        request.args.get("next")
+        if request.method == "GET"
+        else request.form.get("next")
+    )
     if not nxt or not nxt.startswith("/") or nxt.startswith("//"):
         return None
     return nxt

@@ -1,11 +1,13 @@
-from dao.telegram_user import TelegramUserDAO
-from services.telegram_service import TelegramService
-from config import Config
-from models.draft_laws import DraftLawsModel
 from pathlib import Path
 
+from config import Config
+from dao.telegram_user import TelegramUserDAO
+from models.draft_laws import DraftLawsModel
+from services.telegram_service import TelegramService
 
-_templates_path = Path(__file__).parent.parent / "services" / "message" / "message_templates.md"
+_templates_path = (
+    Path(__file__).parent.parent / "services" / "message" / "message_templates.md"
+)
 
 
 class DraftLawNotificationService:
@@ -21,8 +23,12 @@ class DraftLawNotificationService:
             "title": row.title or "—",
             "project_type": row.project_type or "—",
             "developer": row.developer or "—",
-            "published_at": row.published_at.strftime("%d.%m.%Y") if row.published_at else "—",
-            "discussion_end": row.discussion_end.strftime("%d.%m.%Y") if row.discussion_end else "—",
+            "published_at": (
+                row.published_at.strftime("%d.%m.%Y") if row.published_at else "—"
+            ),
+            "discussion_end": (
+                row.discussion_end.strftime("%d.%m.%Y") if row.discussion_end else "—"
+            ),
             "site_id": row.site_id or "—",
         }
 

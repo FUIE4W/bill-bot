@@ -1,5 +1,5 @@
-from __future__ import annotations
 from sqlalchemy import select
+
 from extensions import db
 from models.keyword import Keyword
 

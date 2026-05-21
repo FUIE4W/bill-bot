@@ -12,6 +12,11 @@ from markupsafe import Markup
 from extensions import admin, db
 from models import DraftLawsModel, Keyword, TelegramUserModel
 
+_logout_added = False
+_keyword_view_added = False
+_draft_laws_view_added = False
+_telegram_user_view_added = False
+
 
 def _admin_datetime_formatter(view, value, name):
     if value is None:
@@ -80,8 +85,11 @@ class DraftLawsAdminView(SecureModelView):
         "created_at",
     )
     column_formatters = {
-        "site_id": lambda v, c, m, p: Markup(
-            f'<a href="{m.site_id}" target="_blank">{m.site_id}</a>') if m.site_id else ""
+        "site_id": lambda v, c, m, p: (
+            Markup(f'<a href="{m.site_id}" target="_blank">{m.site_id}</a>')
+            if m.site_id
+            else ""
+        )
     }
     column_searchable_list = ("title", "site_id", "developer", "project_type")
     column_filters = (
@@ -121,8 +129,14 @@ class TelegramUserAdminView(SecureModelView):
         "updated_at": "Обновлено",
     }
 
+
 def register_admin() -> None:
-    if not getattr(register_admin, "_logout_added", False):
+    global _draft_laws_view_added
+    global _keyword_view_added
+    global _logout_added
+    global _telegram_user_view_added
+
+    if not _logout_added:
         admin.add_link(
             MenuLink(
                 name="Выйти",
@@ -131,9 +145,9 @@ def register_admin() -> None:
                 icon_value="fa-sign-out",
             )
         )
-        register_admin._logout_added = True
+        _logout_added = True
 
-    if not getattr(register_admin, "_keyword_view_added", False):
+    if not _keyword_view_added:
         admin.add_view(
             KeywordAdminView(
                 Keyword,
@@ -142,9 +156,9 @@ def register_admin() -> None:
                 endpoint="keywords",
             )
         )
-        register_admin._keyword_view_added = True
+        _keyword_view_added = True
 
-    if not getattr(register_admin, "_draft_laws_view_added", False):
+    if not _draft_laws_view_added:
         admin.add_view(
             DraftLawsAdminView(
                 DraftLawsModel,
@@ -153,9 +167,9 @@ def register_admin() -> None:
                 endpoint="draft_laws",
             )
         )
-        register_admin._draft_laws_view_added = True
+        _draft_laws_view_added = True
 
-    if not getattr(register_admin, "_telegram_user_view_added", False):
+    if not _telegram_user_view_added:
         admin.add_view(
             TelegramUserAdminView(
                 TelegramUserModel,
@@ -164,4 +178,4 @@ def register_admin() -> None:
                 endpoint="telegram_users",
             )
         )
-        register_admin._telegram_user_view_added = True
+        _telegram_user_view_added = True

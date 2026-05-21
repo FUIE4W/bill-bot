@@ -9,7 +9,10 @@ import sys
 def main() -> None:
     huey_exe = shutil.which("huey_consumer")
     if not huey_exe:
-        print("huey_consumer не найден в PATH (установите зависимости: poetry install)", file=sys.stderr)
+        print(
+            "huey_consumer не найден в PATH (установите зависимости: poetry install)",
+            file=sys.stderr,
+        )
         raise SystemExit(1)
 
     env = os.environ.copy()

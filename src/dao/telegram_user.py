@@ -1,5 +1,6 @@
-from models.telegram_user import TelegramUserModel
 from extensions import db
+from models.telegram_user import TelegramUserModel
+
 
 class TelegramUserDAO:
     def get_all(self) -> list[TelegramUserModel]:

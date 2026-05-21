@@ -1,17 +1,11 @@
-from __future__ import annotations
-
-from datetime import datetime
-from typing import Any
-
 from sqlalchemy import select
 
+from dto import DraftLawDTO
 from extensions import db
 from models.draft_laws import DraftLawsModel
 
 
 class DraftLawsDAO:
-    """Запросы к таблице draft_laws (изоляция SQLAlchemy от сервисов/тасков)."""
-
     @staticmethod
     def get_by_id(item_id: int) -> DraftLawsModel | None:
         return db.session.get(DraftLawsModel, item_id)
@@ -34,21 +28,16 @@ class DraftLawsDAO:
     @staticmethod
     def create(
         *,
-        title: str,
-        published_at: datetime | None,
-        discussion_end: datetime | None = None,
-        project_type: str | None = None,
-        developer: str | None = None,
-        site_id: str | None = None,
+        data: DraftLawDTO,
         commit: bool = True,
     ) -> DraftLawsModel:
         row = DraftLawsModel(
-            title=title,
-            published_at=published_at,
-            discussion_end=discussion_end,
-            project_type=project_type,
-            developer=developer,
-            site_id=site_id,
+            title=data.title,
+            published_at=data.published_at,
+            discussion_end=data.discussion_end,
+            project_type=data.project_type,
+            developer=data.developer,
+            site_id=data.site_id,
         )
         db.session.add(row)
         if commit:
@@ -61,14 +50,15 @@ class DraftLawsDAO:
     def update(
         row: DraftLawsModel,
         *,
+        data: DraftLawDTO,
         commit: bool = True,
-        **fields: Any,
     ) -> DraftLawsModel:
-        skip = frozenset({"id", "created_at", "updated_at"})
-        for key, value in fields.items():
-            if key in skip or not hasattr(row, key):
-                continue
-            setattr(row, key, value)
+        row.title = data.title
+        row.published_at = data.published_at
+        row.discussion_end = data.discussion_end
+        row.project_type = data.project_type
+        row.developer = data.developer
+        row.site_id = data.site_id
         if commit:
             db.session.commit()
         else:
@@ -86,31 +76,23 @@ class DraftLawsDAO:
     @staticmethod
     def upsert_by_site_id(
         *,
-        site_id: str,
-        title: str,
-        published_at: datetime | None,
-        discussion_end: datetime | None = None,
-        project_type: str | None = None,
-        developer: str | None = None,
+        data: DraftLawDTO,
         commit: bool = True,
-    ) -> DraftLawsModel:
-        existing = DraftLawsDAO.get_by_site_id(site_id)
+    ) -> tuple[DraftLawsModel, bool]:
+        existing = DraftLawsDAO.get_by_site_id(data.site_id)
         if existing is None:
-            return DraftLawsDAO.create(
-                title=title,
-                published_at=published_at,
-                discussion_end=discussion_end,
-                project_type=project_type,
-                developer=developer,
-                site_id=site_id,
+            return (
+                DraftLawsDAO.create(
+                    data=data,
+                    commit=commit,
+                ),
+                True,
+            )
+        return (
+            DraftLawsDAO.update(
+                existing,
+                data=data,
                 commit=commit,
-            ), True
-        return DraftLawsDAO.update(
-            existing,
-            title=title,
-            published_at=published_at,
-            discussion_end=discussion_end,
-            project_type=project_type,
-            developer=developer,
-            commit=commit,
-        ), False
+            ),
+            False,
+        )

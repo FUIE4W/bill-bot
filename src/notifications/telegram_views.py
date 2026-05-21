@@ -1,8 +1,10 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, jsonify, request
+
 from config import Config
 from use_cases.telegram_webhook import TelegramWebhookUseCase, parse_webhook_body
 
 bp = Blueprint("telegram", __name__, url_prefix="/notifications/telegram")
+
 
 @bp.post("/webhook")
 def webhook():

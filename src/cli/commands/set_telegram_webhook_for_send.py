@@ -1,9 +1,12 @@
 import logging
+
 import click
+
 from config import Config
 from services.telegram_service import TelegramService
 
 logger = logging.getLogger(__name__)
+
 
 @click.command(
     name="set_telegram_webhook",

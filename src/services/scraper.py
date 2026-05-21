@@ -1,9 +1,11 @@
-from pathlib import Path
 from datetime import datetime
-from services.utils import clean, parse_date
+from pathlib import Path
+
 from playwright.sync_api import TimeoutError as PlaywrightTimeout
 
 from config import Config
+from services.utils import clean, parse_date
+
 MAX_CONSECUTIVE_OLD = 3
 
 
@@ -90,8 +92,15 @@ class Scraper:
             }
 
         return {
-            "title": get(".title") or get(".name") or get("h3") or get("h4") or get("[class*='title']") or get("[class*='name']"),
-            "published_at": get(".date") or get(".publish-date") or get("[class*='date']"),
+            "title": get(".title")
+            or get(".name")
+            or get("h3")
+            or get("h4")
+            or get("[class*='title']")
+            or get("[class*='name']"),
+            "published_at": get(".date")
+            or get(".publish-date")
+            or get("[class*='date']"),
             "url": get_url(),
         }
 
@@ -104,7 +113,9 @@ class Scraper:
         while page_num <= max_pages:
 
             try:
-                self.page.wait_for_selector(self.row_selector, timeout=Config.NETWORK_IDLE_TIMEOUT)
+                self.page.wait_for_selector(
+                    self.row_selector, timeout=Config.NETWORK_IDLE_TIMEOUT
+                )
             except PlaywrightTimeout:
                 break
 
@@ -149,7 +160,9 @@ class Scraper:
             self.page.wait_for_timeout(2000)
 
             try:
-                self.page.wait_for_load_state("networkidle", timeout=Config.NETWORK_IDLE_TIMEOUT)
+                self.page.wait_for_load_state(
+                    "networkidle", timeout=Config.NETWORK_IDLE_TIMEOUT
+                )
             except PlaywrightTimeout:
                 pass
 

@@ -1,6 +1,9 @@
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
-from services.scraper import Scraper
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
+from playwright.sync_api import sync_playwright
+
 from config import Config
+from services.scraper import Scraper
+
 
 def run_browser():
     pw = sync_playwright().start()

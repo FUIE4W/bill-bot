@@ -1,19 +1,21 @@
 from urllib.parse import urldefrag
-from src import create_app
 
 from huey import crontab
-from extensions import huey
-from services.utils import parse_date
+
 from dao import DraftLawsDAO
-from src.services.browser import run_browser
-from src.services.detail_scraper import DetailScraper
-from src.services.filters import KeywordFilter
+from dto import DraftLawDTO
+from extensions import huey
+from services.browser import run_browser
+from services.detail_scraper import DetailScraper
+from services.filters import KeywordFilter
+from services.utils import parse_date
+from src import create_app
 from use_cases.notify_draft_law import DraftLawNotificationService
 
 app = create_app()
 
 
-@huey.periodic_task(crontab(minute='0', hour='*/2'))
+@huey.periodic_task(crontab(minute="0", hour="*/2"))
 def task_scrape():
     raw, page, browser, pw = run_browser()
     browser.close()
@@ -30,6 +32,7 @@ def task_scrape():
     for item in filtered:
         task_detail_paper(item["url"])
 
+
 @huey.task()
 def task_detail_paper(url: str) -> None:
     result = DetailScraper().parse(url)
@@ -41,13 +44,16 @@ def task_detail_paper(url: str) -> None:
     discussion_end = parse_date(result.get("discussion_end") or "")
 
     with app.app_context():
-        row, is_new = DraftLawsDAO.upsert_by_site_id(
+        data = DraftLawDTO(
             site_id=site_id,
             title=result.get("title") or "",
             published_at=published_at,
             discussion_end=discussion_end,
             project_type=result.get("project_type") or None,
             developer=result.get("developer") or None,
+        )
+        row, is_new = DraftLawsDAO.upsert_by_site_id(
+            data=data,
         )
         if is_new:
             DraftLawNotificationService().notify_new(row)

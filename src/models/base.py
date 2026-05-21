@@ -1,7 +1,9 @@
 from datetime import datetime
+
 from extensions import db
 
-class BaseModel(db.Model):
+
+class BaseModel(db.Model):  # type: ignore[name-defined]
     __abstract__ = True
 
     id = db.Column(db.Integer, primary_key=True)

@@ -1,3 +1,4 @@
+# flake8: noqa: E402
 import sys
 from pathlib import Path
 
@@ -8,15 +9,16 @@ for _p in (_project_root, _pkg_dir):
     if _s not in sys.path:
         sys.path.insert(0, _s)
 
-from flask import Flask, redirect, url_for
 import flask_admin
+from flask import Flask, redirect, url_for
 from jinja2 import ChoiceLoader, FileSystemLoader
-from notifications.telegram_views import bp as telegram_bp
+
 import models  # noqa: F401 — регистрация моделей в metadata SQLAlchemy
+from admin import SecureAdminIndexView, register_admin
 from auth.views import bp as auth_bp
 from config import Config
 from extensions import admin, babel, db, login_manager
-from admin import SecureAdminIndexView, register_admin
+from notifications.telegram_views import bp as telegram_bp
 
 
 def create_app() -> Flask:

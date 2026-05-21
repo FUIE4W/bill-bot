@@ -1,8 +1,8 @@
-from flask_sqlalchemy import SQLAlchemy
 from flask_admin import Admin
 from flask_admin.theme import Bootstrap4Theme
 from flask_babel import Babel
 from flask_login import LoginManager
+from flask_sqlalchemy import SQLAlchemy
 from huey import RedisHuey
 
 from config import Config

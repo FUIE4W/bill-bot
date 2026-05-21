@@ -31,6 +31,17 @@ migrate = "alembic.config:main"
 huey-worker = "src.huey_worker_cli:main"
 cli = "cli.__main__:main"
 
+[tool.poetry.group.dev.dependencies]
+mypy = "^1.15.0"
+isort = "^8.0.1"
+black = "^26.1.0"
+semgrep = "^1.151.0"
+safety = "^3.2.0"
+flake8 = "^7.1.2"
+types-requests = "^2.32.0.20250306"
+python-docx = "^1.2.0"
+
+
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"

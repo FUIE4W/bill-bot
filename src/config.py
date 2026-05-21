@@ -2,7 +2,6 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from sqlalchemy.engine.url import URL
 
 _ROOT = Path(__file__).resolve().parent.parent
 # Сначала .env (секреты и DATABASE_URL), затем .flaskenv — не перезаписывает уже заданные ключи.
@@ -32,7 +31,6 @@ class RunEnv:
     GUNICORN_LOG_LEVEL = os.environ.get("GUNICORN_LOG_LEVEL", "info")
 
 
-
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
     ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
@@ -51,7 +49,9 @@ class Config:
     # Локаль Babel (форматы дат, gettext); только русская
     BABEL_DEFAULT_LOCALE = "ru_RU"
     BABEL_DEFAULT_TIMEZONE = os.getenv("TIME_ZONE", "Asia/Bishkek")
-    PROEKTY_PODZAKONNYCH_AKTOV = "https://koomtalkuu.gov.kg/ru/npa/proekty-podzakonnykh-aktov"
+    PROEKTY_PODZAKONNYCH_AKTOV = (
+        "https://koomtalkuu.gov.kg/ru/npa/proekty-podzakonnykh-aktov"
+    )
     LOG_FILE = "parser.log"
     PAGE_TIMEOUT = 30_000
     NETWORK_IDLE_TIMEOUT = 10_000
@@ -60,7 +60,3 @@ class Config:
 
     TELEGRAM_SEND_SECRET_TOKEN = os.getenv("TELEGRAM_SEND_SECRET_TOKEN", "")
     TELEGRAM_SEND_BOT_TOKEN = os.getenv("TELEGRAM_SEND_BOT_TOKEN", "")
-
-
-
-

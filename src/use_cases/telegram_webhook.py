@@ -1,14 +1,12 @@
-
 from dao.telegram_user import TelegramUserDAO
 from dto.telegram_webhook import (
     TelegramChannelWebhookDTO,
     TelegramChannelWebhookResponseDTO,
-    TelegramFrom,
     TelegramChat,
-    TelegramMessage
+    TelegramFrom,
+    TelegramMessage,
 )
 from services.telegram_service import TelegramService
-
 
 
 class TelegramWebhookUseCase:
@@ -16,7 +14,9 @@ class TelegramWebhookUseCase:
         self.telegram_service = TelegramService(bot_token)
         self.dao = TelegramUserDAO()
 
-    def handle(self, input_data: TelegramChannelWebhookDTO) -> TelegramChannelWebhookResponseDTO:
+    def handle(
+        self, input_data: TelegramChannelWebhookDTO
+    ) -> TelegramChannelWebhookResponseDTO:
         message = input_data.message
         if message is None or message.chat is None:
             return TelegramChannelWebhookResponseDTO(status=True)
