@@ -11,7 +11,7 @@ for _p in (_project_root, _pkg_dir):
 from flask import Flask, redirect, url_for
 import flask_admin
 from jinja2 import ChoiceLoader, FileSystemLoader
-
+from notifications.telegram_views import bp as telegram_bp
 import models  # noqa: F401 — регистрация моделей в metadata SQLAlchemy
 from auth.views import bp as auth_bp
 from config import Config
@@ -34,6 +34,7 @@ def create_app() -> Flask:
     admin.init_app(app, index_view=SecureAdminIndexView(name="Главная"))
     register_admin()
     app.register_blueprint(auth_bp)
+    app.register_blueprint(telegram_bp)
 
     @app.get("/")
     def _root():

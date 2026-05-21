@@ -56,6 +56,10 @@ class Config:
     PAGE_TIMEOUT = 30_000
     NETWORK_IDLE_TIMEOUT = 10_000
     MAX_PAGES = 100
+    APP_BASE_URL = os.getenv("APP_BASE_URL", "http://localhost:5001")
+
+    TELEGRAM_SEND_SECRET_TOKEN = os.getenv("TELEGRAM_SEND_SECRET_TOKEN", "")
+    TELEGRAM_SEND_BOT_TOKEN = os.getenv("TELEGRAM_SEND_BOT_TOKEN", "")
 
 
 

@@ -10,7 +10,7 @@ from flask_login import current_user
 from markupsafe import Markup
 
 from extensions import admin, db
-from models import DraftLawsModel, Keyword
+from models import DraftLawsModel, Keyword, TelegramUserModel
 
 
 def _admin_datetime_formatter(view, value, name):
@@ -104,6 +104,23 @@ class DraftLawsAdminView(SecureModelView):
     }
 
 
+class TelegramUserAdminView(SecureModelView):
+    can_create = True
+    can_edit = True
+    can_delete = True
+
+    column_list = ("id", "chat_id", "username", "created_at", "updated_at")
+    column_searchable_list = ("username",)
+    column_default_sort = ("created_at", True)
+    form_columns = ("chat_id", "username")
+    column_labels = {
+        "id": "ID",
+        "chat_id": "Chat ID",
+        "username": "Telegram Username",
+        "created_at": "Создано",
+        "updated_at": "Обновлено",
+    }
+
 def register_admin() -> None:
     if not getattr(register_admin, "_logout_added", False):
         admin.add_link(
@@ -137,3 +154,14 @@ def register_admin() -> None:
             )
         )
         register_admin._draft_laws_view_added = True
+
+    if not getattr(register_admin, "_telegram_user_view_added", False):
+        admin.add_view(
+            TelegramUserAdminView(
+                TelegramUserModel,
+                db.session,
+                name="Telegram пользователи",
+                endpoint="telegram_users",
+            )
+        )
+        register_admin._telegram_user_view_added = True
