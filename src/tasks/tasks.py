@@ -13,7 +13,7 @@ from use_cases.notify_draft_law import DraftLawNotificationService
 app = create_app()
 
 
-@huey.periodic_task(crontab(minute='*'))
+@huey.periodic_task(crontab(minute='0', hour='*/2'))
 def task_scrape():
     raw, page, browser, pw = run_browser()
     browser.close()

@@ -1,33 +1,14 @@
-from dataclasses import dataclass
-from typing import Optional
 
 from dao.telegram_user import TelegramUserDAO
+from dto.telegram_webhook import (
+    TelegramChannelWebhookDTO,
+    TelegramChannelWebhookResponseDTO,
+    TelegramFrom,
+    TelegramChat,
+    TelegramMessage
+)
 from services.telegram_service import TelegramService
 
-
-@dataclass
-class TelegramChat:
-    id: int
-    type: str = ""
-
-@dataclass
-class TelegramFrom:
-    username: Optional[str] = None
-
-@dataclass
-class TelegramMessage:
-    message_id: int
-    chat: Optional[TelegramChat] = None
-    text: Optional[str] = None
-    from_user: Optional[TelegramFrom] = None
-
-@dataclass
-class TelegramChannelWebhookDTO:
-    message: Optional[TelegramMessage] = None
-
-@dataclass
-class TelegramChannelWebhookResponseDTO:
-    status: bool = True
 
 
 class TelegramWebhookUseCase:
