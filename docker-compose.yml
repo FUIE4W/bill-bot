@@ -1,33 +1,126 @@
+version: '3.10'
+
+
+networks:
+  default: { }
+
+
+x-shared-environment: &shared-environment
+  # Environment
+  ENV: "DEV"
+
+  # Modes
+  DEBUG: "1"
+
+
+  # Secret key
+  SECRET_KEY: "set-me"
+
+
+  # Timezone
+  TIME_ZONE: "Asia/Bishkek"
+
+  # db
+  POSTGRES_HOST: "postgres"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "db_name"
+  POSTGRES_USER: "db_user"
+  POSTGRES_PASSWORD: "db_password"
+
+
+  # redis
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+
+
+  # Gunicorn
+  GUNICORN_WORKERS: "2"
+  GUNICORN_TIMEOUT: "300"
+
+
+
+x-base-image: &base-image
+  restart: unless-stopped
+  environment:
+    <<: *shared-environment
+  networks:
+    default: { }
+  logging:
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+
 services:
-  web:
-    build: .
-    command: ["sh", "-c", "poetry run alembic upgrade head && poetry run web"]
-    environment:
-      PYTHONPATH: /app/src
-      WEB_CONCURRENCY: "2"
-      PORT: "5001"
-      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/app_db
-      REDIS_HOST: redis
-    ports:
-      - "5001:5001"
-    depends_on: [db, redis]
-
-  worker:
-    build: .
-    command:
-      ["sh", "-c", "poetry run alembic upgrade head && poetry run huey-worker"]
-    environment:
-      PYTHONPATH: /app/src
-      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/app_db
-      REDIS_HOST: redis
-    depends_on: [db, redis]
-
-  db:
-    image: postgres:17
-    environment:
-      POSTGRES_DB: app_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-
   redis:
-    image: redis:8-alpine
+    <<: *base-image
+    hostname: redis
+    container_name: redis
+    image: redis:8.6
+    command: redis-server --appendonly yes
+    volumes:
+      - .data/redis:/data
+    ports:
+      - 6379:6379
+
+  postgres:
+    <<: *base-image
+    image: "postgres:18.0-alpine"
+    hostname: postgres
+    container_name: postgres
+    volumes:
+      - .data/postgres:/var/lib/postgresql/data
+    ports:
+      - 5433:5432
+    environment:
+      POSTGRES_DB: "db_name"
+      POSTGRES_USER: "db_user"
+      POSTGRES_PASSWORD: "db_password"
+
+  app: &app
+    <<: *base-image
+    hostname: app
+    container_name: app
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: api
+    volumes:
+      - ./src:/app/src
+      - .data/static:/app/static
+      - .data/media:/app/media
+    ports:
+      - 8000:8000
+    depends_on:
+      - postgres
+      - redis
+
+  app-huey-worker:
+    <<: *app
+    hostname: app-huey-worker
+    container_name: app-huey-worker
+    environment:
+      <<: *shared-environment
+    command: start.huey.sh
+    ports: []
+
+
+  dev:
+    <<: *app
+    hostname: dev
+    container_name: dev
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: dev
+    profiles:
+      - development
+    tty: true
+    stdin_open: true
+    command: /bin/bash
+    ports:
+      - 5000:5000
+    volumes:
+      - .:/app
+      - .data/static:/app/static
+      - .data/media:/app/media
