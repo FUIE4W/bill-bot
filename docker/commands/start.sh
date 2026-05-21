@@ -1,4 +1,5 @@
 #!/bin/bash
+poetry run cli set_telegram_webhook_for_send
 
 alembic upgrade head
 
