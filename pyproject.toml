@@ -13,15 +13,15 @@ flask = "^3.1.3"
 flask-login = "^0.6.3"
 flask-sqlalchemy = "^3.1.1"
 flask-admin = "^2.2.0"
-sqlalchemy = "^2.0.41"
-alembic = "^1.16.1"
-psycopg = { extras = ["binary"], version = "^3.2.9" }
+sqlalchemy = "^2.0.49"
+alembic = "^1.18.4"
+psycopg = { extras = ["binary"], version = "^3.3.4" }
 redis = "^7.4.0"
 huey = "^3.0.1"
 gunicorn = "^26.0.0"
-python-dotenv = "^1.0.0"
+python-dotenv = "^1.2.2"
 flask-babel = "^4.0.0"
-playwright = "^1.59.0"
+playwright = "^1.60.0"
 requests = "^2.34.2"
 gevent = "^26.5.0"
 
@@ -33,14 +33,13 @@ huey-worker = "src.huey_worker_cli:main"
 cli = "cli.__main__:main"
 
 [tool.poetry.group.dev.dependencies]
-mypy = "^1.15.0"
+mypy = "^2.1.0"
 isort = "^8.0.1"
-black = "^26.1.0"
-semgrep = "^1.151.0"
-safety = "^3.2.0"
-flake8 = "^7.1.2"
-types-requests = "^2.32.0.20250306"
-python-docx = "^1.2.0"
+black = "^26.5.1"
+semgrep = "^1.163.0"
+safety = "^3.7.0"
+flake8 = "^7.3.0"
+types-requests = "^2.33.0.20260518"
 
 
 [build-system]
