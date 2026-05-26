@@ -9,7 +9,7 @@ from services.browser import run_browser
 from services.detail_scraper import DetailScraper
 from services.filters import KeywordFilter
 from services.utils import parse_date
-from src import create_app
+from src import create_app, Config
 from use_cases.notify_draft_law import DraftLawNotificationService
 
 app = create_app()
@@ -17,20 +17,20 @@ app = create_app()
 
 @huey.periodic_task(crontab(minute="0", hour="*/2"))
 def task_scrape():
-    raw, page, browser, pw = run_browser()
-    browser.close()
-    pw.stop()
+    for url in Config.SCRAPE_URLS:
+        raw = run_browser(url)
 
-    if not raw:
-        return
-    with app.app_context():
-        filtered = KeywordFilter(raw).filter()
+        if not raw:
+            continue
 
-    if not filtered:
-        return
+        with app.app_context():
+            filtered = KeywordFilter(raw).filter()
 
-    for item in filtered:
-        task_detail_paper(item["url"])
+        if not filtered:
+            continue
+
+        for item in filtered:
+            task_detail_paper(item["url"])
 
 
 @huey.task()

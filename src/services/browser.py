@@ -4,8 +4,7 @@ from playwright.sync_api import sync_playwright
 from config import Config
 from services.scraper import Scraper
 
-
-def run_browser():
+def run_browser(url: str):
     pw = sync_playwright().start()
     browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
     context = browser.new_context(
@@ -18,20 +17,18 @@ def run_browser():
     )
     page = context.new_page()
     try:
-        page.goto(
-            Config.PROEKTY_PODZAKONNYCH_AKTOV,
-            wait_until="networkidle",
-            timeout=Config.PAGE_TIMEOUT,
-        )
+        page.goto(url, wait_until="networkidle", timeout=Config.PAGE_TIMEOUT)
     except PlaywrightTimeout:
         page.wait_for_timeout(3000)
 
-    scraper = Scraper(page)
+    scraper = Scraper(page, source_url=url)
     row_selector = scraper.detect_row_selector()
     if not row_selector:
         browser.close()
         pw.stop()
-        return [], None, None
+        return []
 
     raw = scraper.collect_rows(Config.MAX_PAGES)
-    return raw, page, browser, pw
+    browser.close()
+    pw.stop()
+    return raw
