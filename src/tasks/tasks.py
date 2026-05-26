@@ -9,7 +9,7 @@ from services.browser import run_browser
 from services.detail_scraper import DetailScraper
 from services.filters import KeywordFilter
 from services.utils import parse_date
-from src import create_app, Config
+from src import Config, create_app
 from use_cases.notify_draft_law import DraftLawNotificationService
 
 app = create_app()

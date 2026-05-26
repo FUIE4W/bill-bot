@@ -52,9 +52,7 @@ class Config:
     PROEKTY_PODZAKONNYCH_AKTOV = (
         "https://koomtalkuu.gov.kg/ru/npa/proekty-podzakonnykh-aktov"
     )
-    ZAKONOPROEKTY = (
-        "https://koomtalkuu.gov.kg/ru/npa/zakonoproekty"
-    )
+    ZAKONOPROEKTY = "https://koomtalkuu.gov.kg/ru/npa/zakonoproekty"
     SCRAPE_URLS = [PROEKTY_PODZAKONNYCH_AKTOV, ZAKONOPROEKTY]
     LOG_FILE = "parser.log"
     PAGE_TIMEOUT = 30_000

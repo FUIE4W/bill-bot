@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright
 from config import Config
 from services.scraper import Scraper
 
+
 def run_browser(url: str):
     pw = sync_playwright().start()
     browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
