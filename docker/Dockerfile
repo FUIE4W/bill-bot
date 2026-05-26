@@ -25,7 +25,7 @@ RUN poetry config virtualenvs.create false
 # Install packages
 COPY pyproject.toml poetry.lock ${ROOT}/
 RUN poetry install --no-root --without dev
-
+RUN playwright install chromium --with-deps
 # Add commands
 COPY docker/commands ${ROOT}/commands
 RUN chmod +x ${ROOT}/commands/*

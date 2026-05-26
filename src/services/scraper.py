@@ -10,8 +10,9 @@ MAX_CONSECUTIVE_OLD = 3
 
 
 class Scraper:
-    def __init__(self, page):
+    def __init__(self, page, source_url: str = ""):
         self.page = page
+        self.source_url = source_url
         self.row_selector = ""
         self.consecutive_old = 0
         self.results = []
@@ -91,6 +92,13 @@ class Scraper:
                 "url": get_url(),
             }
 
+        if cells_count >= 5 and "zakonoproekty" in self.source_url:
+            return {
+                "title": cell_text(1),
+                "published_at": cell_text(4),
+                "url": get_url(),
+            }
+
         return {
             "title": get(".title")
             or get(".name")
@@ -134,7 +142,7 @@ class Scraper:
 
                     if pub:
                         parsed = parse_date(pub)
-                        if parsed and parsed < today:
+                        if parsed and parsed != today:
                             self.consecutive_old += 1
                             if self.consecutive_old >= MAX_CONSECUTIVE_OLD:
                                 stop_early = True

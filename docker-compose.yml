@@ -38,6 +38,10 @@ x-shared-environment: &shared-environment
   GUNICORN_TIMEOUT: "300"
 
 
+  # Telegram
+  APP_BASE_URL: "https://extraordinary-geophysically-dylan.ngrok-free.dev"
+  TELEGRAM_SEND_BOT_TOKEN: "8358174449:AAH9sZjgo-_kJW4z3-_LfsWh-54bEkA5q5o"
+  TELEGRAM_SEND_SECRET_TOKEN: "2641229a9a8c6631a8d17c49ca121e28e1b24457359b4c5f6a4eb79404a5cfc4"
 
 x-base-image: &base-image
   restart: unless-stopped
