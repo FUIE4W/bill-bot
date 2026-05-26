@@ -1,13 +1,17 @@
+from sqlalchemy import select
+
 from extensions import db
 from models.telegram_user import TelegramUserModel
 
 
 class TelegramUserDAO:
     def get_all(self) -> list[TelegramUserModel]:
-        return TelegramUserModel.query.all()
+        stmt = select(TelegramUserModel)
+        return list(db.session.scalars(stmt))
 
-    def get_by_username(self, username: str):
-        return TelegramUserModel.query.filter_by(username=username).first()
+    def get_by_username(self, username: str) -> TelegramUserModel | None:
+        stmt = select(TelegramUserModel).where(TelegramUserModel.username == username)
+        return db.session.scalars(stmt).first()
 
     def create(self, chat_id: int, username: str) -> TelegramUserModel:
         user = TelegramUserModel(chat_id=chat_id, username=username)
