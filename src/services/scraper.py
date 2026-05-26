@@ -15,7 +15,7 @@ class Scraper:
         self.source_url = source_url
         self.row_selector = ""
         self.consecutive_old = 0
-        self.results = []
+        self.results: list[dict] = []
         self.today = datetime.now().strftime("%d.%m.%Y")
 
     def detect_row_selector(self) -> str:

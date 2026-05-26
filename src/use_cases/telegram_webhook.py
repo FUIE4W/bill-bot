@@ -52,7 +52,6 @@ class TelegramWebhookUseCase:
 
     def _register_or_update_user(self, chat_id: str, username: str) -> None:
         user = self.dao.get_by_username(username)
-        print(f"[DEBUG] username={username}, user={user}, chat_id={chat_id}")
         if user:
             self.dao.update_chat_id(user, int(chat_id))
             print(f"[DEBUG] updated chat_id={chat_id} for {username}")
@@ -62,7 +61,6 @@ class TelegramWebhookUseCase:
             )
         else:
             self.dao.create(chat_id=int(chat_id), username=username)
-            print(f"[DEBUG] created new user username={username}, chat_id={chat_id}")
             self.telegram_service.send_message(
                 chat_id,
                 "Вы успешно зарегистрированы! Теперь вы будете получать уведомления.",
