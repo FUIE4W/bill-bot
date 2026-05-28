@@ -2,6 +2,7 @@ from datetime import datetime
 
 import requests
 
+from choices import VIEW_TYPES
 from config import Config
 from dto import DraftLawDTO
 
@@ -26,9 +27,7 @@ class ApiClient:
         )
 
     def fetch_detail(self, site_id: str) -> dict:
-        resp = requests.get(
-            Config.PROEKTY_PODZAKONNYCH_AKTOV_DETAIL.format(site_id), timeout=30
-        )
+        resp = requests.get(Config.KOOMTALKUU_API_DETAIL.format(site_id), timeout=30)
         resp.raise_for_status()
         data = resp.json()
         npa = data.get("npa") or {}
@@ -38,33 +37,32 @@ class ApiClient:
             "discussion_end": self._parse_dt(npa.get("discussion_period_date_to")),
             "project_type": (npa.get("view") or {}).get("transName"),
             "developer": (npa.get("developer") or {}).get("transName"),
-            "url": Config.PROEKTY_PODZAKONNYCH_AKTOV_VIEW.format(site_id),
+            "url": Config.KOOMTALKUU_TELEGRAM_URL.format(site_id),
         }
 
     def fetch_today(self) -> list[DraftLawDTO]:
         date = datetime.now().strftime("%Y-%m-%d")
         results: list[DraftLawDTO] = []
-        page = 1
-        while True:
-            params = {
-                "page": page,
-                "orderBy": "publishDate",
-                "orderDir": "desc",
-                "viewType": 2,
-                "publishDate": date,
-            }
-            resp = requests.get(
-                Config.PROEKTY_PODZAKONNYCH_AKTOV, params=params, timeout=30
-            )
-            resp.raise_for_status()
-            data = resp.json()
-            items = data.get("items") or []
-            if not items:
-                break
-            for item in items:
-                results.append(self._item_to_dto(item))
-            pagination = data.get("paginationData") or {}
-            if pagination.get("current", 1) >= pagination.get("last", 1):
-                break
-            page += 1
+        for view_type in VIEW_TYPES:
+            for page in range(1, 3):
+                params: dict[str, str | int] = {
+                    "page": page,
+                    "orderBy": "publishDate",
+                    "orderDir": "desc",
+                    "viewType": view_type,
+                    "publishDate": date,
+                }
+                resp = requests.get(
+                    Config.KOOMTALKUU_API_LIST, params=params, timeout=30
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                items = data.get("items") or []
+                if not items:
+                    break
+                for item in items:
+                    results.append(self._item_to_dto(item))
+                pagination = data.get("paginationData") or {}
+                if pagination.get("current", 1) >= pagination.get("last", 1):
+                    break
         return results
