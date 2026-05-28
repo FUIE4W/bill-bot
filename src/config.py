@@ -49,9 +49,9 @@ class Config:
     # Локаль Babel (форматы дат, gettext); только русская
     BABEL_DEFAULT_LOCALE = "ru_RU"
     BABEL_DEFAULT_TIMEZONE = os.getenv("TIME_ZONE", "Asia/Bishkek")
-    PROEKTY_PODZAKONNYCH_AKTOV = (
-        "https://koomtalkuu.gov.kg/ru/npa/proekty-podzakonnykh-aktov"
-    )
+    PROEKTY_PODZAKONNYCH_AKTOV = "https://admin.koomtalkuu.gov.kg/ru/api/public/search/"
+    PROEKTY_PODZAKONNYCH_AKTOV_DETAIL = "https://admin.koomtalkuu.gov.kg/ru/api/public/search/npa/{}"
+    PROEKTY_PODZAKONNYCH_AKTOV_VIEW = "https://koomtalkuu.gov.kg/ru/view-npa/{}"
     ZAKONOPROEKTY = "https://koomtalkuu.gov.kg/ru/npa/zakonoproekty"
     SCRAPE_URLS = [PROEKTY_PODZAKONNYCH_AKTOV, ZAKONOPROEKTY]
     LOG_FILE = "parser.log"

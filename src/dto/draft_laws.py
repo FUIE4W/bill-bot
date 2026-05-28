@@ -10,3 +10,4 @@ class DraftLawDTO:
     discussion_end: datetime | None = None
     project_type: str | None = None
     developer: str | None = None
+    url: str | None = None

@@ -38,6 +38,7 @@ class DraftLawsDAO:
             project_type=data.project_type,
             developer=data.developer,
             site_id=data.site_id,
+            url=data.url,
         )
         db.session.add(row)
         if commit:
@@ -59,6 +60,7 @@ class DraftLawsDAO:
         row.project_type = data.project_type
         row.developer = data.developer
         row.site_id = data.site_id
+        row.url = data.url
         if commit:
             db.session.commit()
         else:
