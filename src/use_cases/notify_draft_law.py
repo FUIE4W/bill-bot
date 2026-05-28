@@ -30,6 +30,7 @@ class DraftLawNotificationService:
                 row.discussion_end.strftime("%d.%m.%Y") if row.discussion_end else "—"
             ),
             "site_id": row.site_id or "—",
+            "url": row.url or "—",
         }
 
     def notify_new(self, row: DraftLawsModel) -> None:

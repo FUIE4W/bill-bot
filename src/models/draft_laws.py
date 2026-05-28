@@ -11,3 +11,4 @@ class DraftLawsModel(BaseModel):
     project_type = db.Column(db.String(255), nullable=True)
     developer = db.Column(db.String(255), nullable=True)
     site_id = db.Column(db.String(255), doc="Site ID")
+    url = db.Column(db.String(500), nullable=True)

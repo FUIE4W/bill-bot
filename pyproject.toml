@@ -21,7 +21,6 @@ huey = "^3.0.1"
 gunicorn = "^26.0.0"
 python-dotenv = "^1.2.2"
 flask-babel = "^4.0.0"
-playwright = "^1.60.0"
 requests = "^2.34.2"
 gevent = "^26.5.0"
 
