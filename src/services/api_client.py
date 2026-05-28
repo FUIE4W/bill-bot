@@ -1,5 +1,7 @@
-import requests
 from datetime import datetime
+
+import requests
+
 from config import Config
 from dto import DraftLawDTO
 
@@ -24,7 +26,9 @@ class ApiClient:
         )
 
     def fetch_detail(self, site_id: str) -> dict:
-        resp = requests.get(Config.PROEKTY_PODZAKONNYCH_AKTOV_DETAIL.format(site_id), timeout=30)
+        resp = requests.get(
+            Config.PROEKTY_PODZAKONNYCH_AKTOV_DETAIL.format(site_id), timeout=30
+        )
         resp.raise_for_status()
         data = resp.json()
         npa = data.get("npa") or {}
@@ -49,7 +53,9 @@ class ApiClient:
                 "viewType": 2,
                 "publishDate": date,
             }
-            resp = requests.get(Config.PROEKTY_PODZAKONNYCH_AKTOV, params=params, timeout=30)
+            resp = requests.get(
+                Config.PROEKTY_PODZAKONNYCH_AKTOV, params=params, timeout=30
+            )
             resp.raise_for_status()
             data = resp.json()
             items = data.get("items") or []
