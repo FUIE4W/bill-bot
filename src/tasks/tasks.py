@@ -4,9 +4,8 @@ from dao import DraftLawsDAO
 from dto import DraftLawDTO
 from extensions import huey
 from services.api_client import ApiClient
-from services.browser import run_browser
 from services.filters import KeywordFilter
-from src import Config, create_app
+from src import create_app
 from use_cases.notify_draft_law import DraftLawNotificationService
 
 app = create_app()
