@@ -49,12 +49,11 @@ class Config:
     # Локаль Babel (форматы дат, gettext); только русская
     BABEL_DEFAULT_LOCALE = "ru_RU"
     BABEL_DEFAULT_TIMEZONE = os.getenv("TIME_ZONE", "Asia/Bishkek")
-    PROEKTY_PODZAKONNYCH_AKTOV = "https://admin.koomtalkuu.gov.kg/ru/api/public/search/"
-    PROEKTY_PODZAKONNYCH_AKTOV_DETAIL = (
+    KOOMTALKUU_API_LIST = "https://admin.koomtalkuu.gov.kg/ru/api/public/search/"
+    KOOMTALKUU_API_DETAIL = (
         "https://admin.koomtalkuu.gov.kg/ru/api/public/search/npa/{}"
     )
-    PROEKTY_PODZAKONNYCH_AKTOV_VIEW = "https://koomtalkuu.gov.kg/ru/view-npa/{}"
-    LOG_FILE = "parser.log"
+    KOOMTALKUU_TELEGRAM_URL = "https://koomtalkuu.gov.kg/ru/view-npa/{}"
     APP_BASE_URL = os.getenv("APP_BASE_URL", "http://localhost:5001")
 
     TELEGRAM_SEND_SECRET_TOKEN = os.getenv("TELEGRAM_SEND_SECRET_TOKEN", "")
