@@ -52,12 +52,7 @@ class Config:
     PROEKTY_PODZAKONNYCH_AKTOV = "https://admin.koomtalkuu.gov.kg/ru/api/public/search/"
     PROEKTY_PODZAKONNYCH_AKTOV_DETAIL = "https://admin.koomtalkuu.gov.kg/ru/api/public/search/npa/{}"
     PROEKTY_PODZAKONNYCH_AKTOV_VIEW = "https://koomtalkuu.gov.kg/ru/view-npa/{}"
-    ZAKONOPROEKTY = "https://koomtalkuu.gov.kg/ru/npa/zakonoproekty"
-    SCRAPE_URLS = [PROEKTY_PODZAKONNYCH_AKTOV, ZAKONOPROEKTY]
     LOG_FILE = "parser.log"
-    PAGE_TIMEOUT = 30_000
-    NETWORK_IDLE_TIMEOUT = 10_000
-    MAX_PAGES = 5
     APP_BASE_URL = os.getenv("APP_BASE_URL", "http://localhost:5001")
 
     TELEGRAM_SEND_SECRET_TOKEN = os.getenv("TELEGRAM_SEND_SECRET_TOKEN", "")

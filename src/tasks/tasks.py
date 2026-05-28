@@ -14,7 +14,7 @@ app = create_app()
 
 @huey.periodic_task(crontab(minute="0", hour="*/2"))
 def task_scrape():
-    raw = run_browser()
+    raw = ApiClient().fetch_today()
     if not raw:
         return
 
