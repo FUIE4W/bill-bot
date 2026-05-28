@@ -1,6 +1,6 @@
 # Bill Bot
 
-Flask-приложение со скрапингом через Playwright, фоновой обработкой через Huey/Redis и PostgreSQL.
+Flask-приложение фоновой обработкой через Huey/Redis и PostgreSQL.
 
 ## Требования
 
@@ -36,12 +36,6 @@ TELEGRAM_SEND_BOT_TOKEN=
 
 ```bash
 poetry install
-```
-
-Playwright требует отдельно скачать браузер:
-
-```bash
-poetry run python -m playwright install chromium
 ```
 
 ## Миграции Alembic
