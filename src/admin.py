@@ -11,11 +11,13 @@ from markupsafe import Markup
 
 from extensions import admin, db
 from models import DraftLawsModel, Keyword, TelegramUserModel
+from models.kenesh import KeneshModel
 
 _logout_added = False
 _keyword_view_added = False
 _draft_laws_view_added = False
 _telegram_user_view_added = False
+_kenesh_view_added = False
 
 
 def _admin_datetime_formatter(view, value, name):
@@ -112,6 +114,38 @@ class DraftLawsAdminView(SecureModelView):
     }
 
 
+class KeneshAdminView(SecureModelView):
+    can_create = False
+    can_edit = False
+    can_delete = False
+    can_view_details = False
+
+    column_list = (
+        "id",
+        "title",
+        "published_at",
+        "site_id",
+        "created_at",
+    )
+    column_formatters = {
+        "site_id": lambda v, c, m, p: (
+            Markup(f'<a href="{m.url}" target="_blank">{m.site_id}</a>')
+            if m.site_id
+            else ""
+        )
+    }
+    column_searchable_list = ("title", "site_id")
+    column_filters = ("published_at", "site_id")
+    column_default_sort = ("published_at", True)
+    column_labels = {
+        "id": "ID",
+        "title": "Название",
+        "published_at": "Публикация",
+        "site_id": "ID на сайте",
+        "created_at": "Создано",
+    }
+
+
 class TelegramUserAdminView(SecureModelView):
     can_create = True
     can_edit = True
@@ -135,6 +169,7 @@ def register_admin() -> None:
     global _keyword_view_added
     global _logout_added
     global _telegram_user_view_added
+    global _kenesh_view_added
 
     if not _logout_added:
         admin.add_link(
@@ -168,6 +203,17 @@ def register_admin() -> None:
             )
         )
         _draft_laws_view_added = True
+
+    if not _kenesh_view_added:
+        admin.add_view(
+            KeneshAdminView(
+                KeneshModel,
+                db.session,
+                name="Кенеш",
+                endpoint="kenesh",
+            )
+        )
+        _kenesh_view_added = True
 
     if not _telegram_user_view_added:
         admin.add_view(
