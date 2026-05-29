@@ -54,6 +54,9 @@ class Config:
         "https://admin.koomtalkuu.gov.kg/ru/api/public/search/npa/{}"
     )
     KOOMTALKUU_TELEGRAM_URL = "https://koomtalkuu.gov.kg/ru/view-npa/{}"
+    KENESH_API_URL = "https://kenesh.kg/api/laws"
+    KENESH_API_DETAIL = "https://kenesh.kg/api/laws/{}/views"
+    KENESH_LAW_URL = "https://kenesh.kg/bills/public/{}"
     APP_BASE_URL = os.getenv("APP_BASE_URL", "http://localhost:5001")
 
     TELEGRAM_SEND_SECRET_TOKEN = os.getenv("TELEGRAM_SEND_SECRET_TOKEN", "")

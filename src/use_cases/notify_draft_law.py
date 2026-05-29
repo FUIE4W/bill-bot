@@ -3,10 +3,17 @@ from pathlib import Path
 from config import Config
 from dao.telegram_user import TelegramUserDAO
 from models.draft_laws import DraftLawsModel
+from models.kenesh import KeneshModel
 from services.telegram_service import TelegramService
 
 _templates_path = (
     Path(__file__).parent.parent / "services" / "message" / "message_templates.md"
+)
+_kenesh_templates_path = (
+    Path(__file__).parent.parent
+    / "services"
+    / "message"
+    / "kenesh_message_templates.md"
 )
 
 
@@ -33,7 +40,23 @@ class DraftLawNotificationService:
             "url": row.url or "—",
         }
 
-    def notify_new(self, row: DraftLawsModel) -> None:
-        text = _templates_path.read_text(encoding="utf-8").format(**self._context(row))
+    def _kenesh_context(self, row: KeneshModel) -> dict:
+        return {
+            "title": row.title or "—",
+            "published_at": (
+                row.published_at.strftime("%d.%m.%Y") if row.published_at else "—"
+            ),
+            "url": row.url or "—",
+        }
+
+    def notify_new(self, row: DraftLawsModel | KeneshModel) -> None:
+        if isinstance(row, KeneshModel):
+            text = _kenesh_templates_path.read_text(encoding="utf-8").format(
+                **self._kenesh_context(row)
+            )
+        else:
+            text = _templates_path.read_text(encoding="utf-8").format(
+                **self._context(row)
+            )
         for user in TelegramUserDAO().get_all():
             self._send(user.chat_id, text)
